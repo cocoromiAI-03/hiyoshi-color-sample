@@ -1,4 +1,4 @@
-/* ラグジュアリー配色の見本 v0.30.0（2026-11-30）— sample.css の直後に読み込む
+/* ラグジュアリー配色の見本 v0.31.0（2026-12-01・初版 v0.30.0 2026-11-30）— sample.css の直後に読み込む
    参考：https://www.musashikosugi-naishikyo.com/ の色づかい（こげ茶の地・黄土色のゴールドの文字・角ばった茶のボタン・
    スクロールで透けるヘッダー・半透明の PAGE TOP）。色と部品の作りだけを参考にし、画像・文章・コードは使っていない。
    こころみらしさ：明朝体＋英字のイタリック、ガラスのような透け（すりガラス）を区画・カード・予約バーにも、各科の色の細い線、
@@ -344,6 +344,94 @@ html.lx:not(#_j) body[id] .department-visit-info__panel{border:1px solid color-m
 /* 本文の下の「ご予約・お問い合わせ」：WEB予約はパターンの差し色 */
 html.lx:not(#_j):not(#_k) body[id] #main-content .section-cta .a-button-cta-web:not(.hero-booking-action){background:linear-gradient(135deg,var(--lx-accent),var(--lx-accent2))!important;border-color:transparent!important;color:var(--lx-on-accent)!important}
 html.lx:not(#_j):not(#_k) body[id] #main-content .section-cta .a-button-cta-web:not(.hero-booking-action) *{color:var(--lx-on-accent)!important}
+
+/* ===== 9. 最初の画面を「症状別ガイドの帯」と同じ割合に（v0.31.0） =====
+   ご依頼（2026-12-01）：「ファーストビューのグラデの割合を、前回同様、トップページの『その症状、どの専門医が診る？症状別ガイド』の
+     うしろのドクターの背景のグラデーションの割合にあわせて。画面左3分の1くらいから白っぽくなるでしょ。白の割合ふやして、
+     全体的に画面のトーンを明るくしたい。各ページも同様に。」
+   帯の作り（6月のまま）：白い壁の写真の上に、色の linear-gradient(90deg, .92 0%, .80 34%, .20 62%, 0 78%)。
+   v0.19.0（fv-patterns）と同じやり方で、最初の画面にこの割合を写す（パソコン幅 1024px〜だけ。スマホ・タブレットは写真が上・文字が下の縦並びなので今のまま）：
+   ・各科：色のぼかし（.92/.80/.20/0）の下に白い地（0〜50% は写真を隠し、64% で消える）。色は科のいちばん濃い色（--jt-dark）
+   ・美容皮膚科：写真が 38%〜 なので、写真の外は地に、写真の上は写真の中の位置で同じ割合
+   ・トップ：最初の画面ぜんたいに白い地＋同じぼかし。写真（55%〜）の上にも同じ位置のぼかし。色はパターンの帯の色（--lx-veil）
+   ・帯そのもの：v0.30.0 では紺のぼかしのまま残っていた（見出しの箱だけ茶にしていた）→ 同じ割合のまま、色をパターンの帯の色に
+   v0.30.0 の形は color-sample-v0.30.0/ に凍結 */
+html.lx{--lx-wall:var(--lx-ivory)}
+html.lx1{--lx-veil:#2B1F17}
+html.lx2{--lx-veil:#2E1F17}
+html.lx3{--lx-veil:#583820}
+html.lx4{--lx-veil:#4E3F37}
+/* 帯：紺 → パターンの帯の色（割合は6月のまま） */
+html.lx:not(#_j):not(#_k) body:not([id]) #condition-guide .value-hero{background-image:
+  linear-gradient(90deg,color-mix(in srgb,var(--lx-veil) 92%,transparent) 0%,color-mix(in srgb,var(--lx-veil) 80%,transparent) 34%,
+    color-mix(in srgb,var(--lx-veil) 20%,transparent) 62%,color-mix(in srgb,var(--lx-veil) 0%,transparent) 78%),
+  url("https://hiyoshi-cocoromi-cl.jp/wp-content/uploads/2026/08/hiyoshi-condition-guide-kaga-20260822-pc.webp")!important}
+@media (max-width:1023px){
+  html.lx:not(#_j):not(#_k) body:not([id]) #condition-guide .value-hero{background-image:
+    linear-gradient(180deg,color-mix(in srgb,var(--lx-veil) 0%,transparent) 0%,color-mix(in srgb,var(--lx-veil) 10%,transparent) 48%,
+      color-mix(in srgb,var(--lx-veil) 92%,transparent) 68%,color-mix(in srgb,var(--lx-veil) 98%,transparent) 100%),
+    url("https://hiyoshi-cocoromi-cl.jp/wp-content/uploads/2026/08/hiyoshi-condition-guide-kaga-20260822-sp.webp")!important}
+}
+@media screen and (min-width:1024px){
+  /* --- 各科 --- */
+  html.lx body[id]{--lx-dveil:var(--jt-dark)}
+  html.lx:not(#_j):not(#_k):not(#_l) body[id] section#front-top::before{width:100%!important;background:
+    linear-gradient(90deg,color-mix(in srgb,var(--lx-dveil) 92%,transparent) 0%,color-mix(in srgb,var(--lx-dveil) 80%,transparent) 34%,
+      color-mix(in srgb,var(--lx-dveil) 20%,transparent) 62%,color-mix(in srgb,var(--lx-dveil) 0%,transparent) 78%),
+    linear-gradient(90deg,var(--lx-wall) 0%,var(--lx-wall) 50%,color-mix(in srgb,var(--lx-wall) 0%,transparent) 64%)!important}
+  /* 心療内科：写真の上のもう1枚の色のぼかしは外す（v0.19.0 と同じ） */
+  html.lx:not(#_j):not(#_k):not(#_l) body[id] section#front-top .gv-photo::after{background:none!important}
+  /* 美容皮膚科：写真（.hb-doctor-visual）は 38%〜100%。写真の外は地に、写真の上は写真の中の位置で */
+  html.lx:not(#_j):not(#_k):not(#_l) body#derm section.hb-hero{background:
+    linear-gradient(90deg,color-mix(in srgb,var(--lx-dveil) 92%,transparent) 0%,color-mix(in srgb,var(--lx-dveil) 80%,transparent) 34%,
+      color-mix(in srgb,var(--lx-dveil) 20%,transparent) 62%,color-mix(in srgb,var(--lx-dveil) 0%,transparent) 78%),var(--lx-wall)!important}
+  html.lx:not(#_j):not(#_k):not(#_l) body#derm section.hb-hero .hb-doctor-visual::after{background:
+    linear-gradient(90deg,color-mix(in srgb,var(--lx-dveil) 71.4%,transparent) 0%,color-mix(in srgb,var(--lx-dveil) 20%,transparent) 38.7%,
+      color-mix(in srgb,var(--lx-dveil) 0%,transparent) 64.5%),
+    linear-gradient(90deg,var(--lx-wall) 0%,var(--lx-wall) 19.3%,color-mix(in srgb,var(--lx-wall) 0%,transparent) 41.9%)!important}
+  /* --- トップ --- */
+  html.lx:not(#_j):not(#_k):not(#_l) body:not([id]) #home-firstview #mainimage{background:
+    linear-gradient(90deg,color-mix(in srgb,var(--lx-veil) 92%,transparent) 0%,color-mix(in srgb,var(--lx-veil) 80%,transparent) 34%,
+      color-mix(in srgb,var(--lx-veil) 20%,transparent) 62%,color-mix(in srgb,var(--lx-veil) 0%,transparent) 78%),var(--lx-wall)!important}
+  html.lx:not(#_j):not(#_k):not(#_l) body:not([id]) #home-firstview #mainimage .hero-photo{background:var(--lx-wall)!important}
+  html.lx:not(#_j) body:not([id]) #mainimage .hero-photo::after{inset:0!important;width:auto!important;background:
+    linear-gradient(90deg,color-mix(in srgb,var(--lx-veil) 35.2%,transparent) 0%,color-mix(in srgb,var(--lx-veil) 20%,transparent) 15.7%,
+      color-mix(in srgb,var(--lx-veil) 0%,transparent) 51.2%)!important}
+  /* 最初の画面の文字：左の濃いところは白（パターン4も白に）。白っぽくなるところにかかる科の札・帯は白いすりガラス＋濃い文字 */
+  html.lx4:not(#_j) body:not([id]) #mainimage{--lx-fv-ink:#FFFFFF;--lx-fv-sub:rgba(255,255,255,.82);--lx-fv-hl:#F0CDB8}
+  html.lx:not(#_j):not(#_k) body:not([id]) #mainimage{--lx-fv-card:rgba(255,255,255,.92);--lx-fv-card-line:rgba(var(--lx-champ-rgb),.55);--lx-fv-card-ink:var(--lx-ink)}
+  html.lx:not(#_j):not(#_k) body:not([id]) #home-firstview .department.department{--dept-name:color-mix(in srgb,var(--dept-text) 90%,#1A120D)}
+  /* 白っぽくなり始める所（画面の 38〜52%）にかかる小さな文字には、濃い色のすりガラスを敷く（帯の見出しの箱と同じ考え）。
+     トップ＝「診療科から探す」の右の添え書き／各科＝上の小さな札・電話の札／心療・健診＝お知らせの文／美容皮膚＝白い枠のボタン */
+  html.lx{--lx-glass:color-mix(in srgb,var(--lx-veil) 78%,transparent)}
+  html.lx body[id]{--lx-glass:color-mix(in srgb,var(--lx-dveil) 78%,transparent)}
+  html.lx:not(#_j):not(#_k) body:not([id]) #mainimage .department-heading span{background:var(--lx-glass)!important;color:#FFFFFF!important;
+    padding:2px 10px;border-radius:2px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  html.lx:not(#_j):not(#_k) body[id] #front-top :is(ul.ul-cta-point,ul.gv-feats,ul.fv-feats)>li,
+  html.lx:not(#_j):not(#_k) body[id] #front-top :is(.gv-tel-pill,p.gv-tel>a),
+  html.lx:not(#_j):not(#_k) body#derm section.hb-hero a.hb-button.hb-button--white{background-color:var(--lx-glass)!important;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  html.lx:not(#_j):not(#_k) body#mental #front-top .div-cta-catchline{background-color:var(--lx-glass)!important;
+    box-shadow:0 0 0 14px var(--lx-glass)!important;border-radius:1px}
+  html.lx:not(#_j):not(#_k) body#checkups #front-top .div-cta-catchline>p.info-text{background-color:var(--lx-glass)!important;
+    width:fit-content;max-width:100%;margin-left:auto!important;margin-right:auto!important;padding:3px 14px!important;border-radius:1px;box-sizing:border-box}
+}
+/* 各科・1024〜1279px（小さめのノートパソコン・iPad の横向き）：画面に対して文字の列が右へ伸びるので、白くなり始める位置を少し右へ
+   （34%→40%・62%→66%・78%→80%、白い地は 50→54%・64→68%）。1280px 以上は帯と同じ割合のまま。トップは写真の位置が変わるのでずらさない */
+@media screen and (min-width:1024px) and (max-width:1279px){
+  html.lx:not(#_j):not(#_k):not(#_l):not(#_m) body[id] section#front-top::before{background:
+    linear-gradient(90deg,color-mix(in srgb,var(--lx-dveil) 92%,transparent) 0%,color-mix(in srgb,var(--lx-dveil) 80%,transparent) 40%,
+      color-mix(in srgb,var(--lx-dveil) 20%,transparent) 66%,color-mix(in srgb,var(--lx-dveil) 0%,transparent) 80%),
+    linear-gradient(90deg,var(--lx-wall) 0%,var(--lx-wall) 54%,color-mix(in srgb,var(--lx-wall) 0%,transparent) 68%)!important}
+  html.lx:not(#_j):not(#_k):not(#_l):not(#_m) body#derm section.hb-hero{background:
+    linear-gradient(90deg,color-mix(in srgb,var(--lx-dveil) 92%,transparent) 0%,color-mix(in srgb,var(--lx-dveil) 80%,transparent) 40%,
+      color-mix(in srgb,var(--lx-dveil) 20%,transparent) 66%,color-mix(in srgb,var(--lx-dveil) 0%,transparent) 80%),var(--lx-wall)!important}
+  /* 写真（38%〜100%）の中の位置：40%→3.2%・66%→45.2%・80%→67.7%、白い地 54%→25.8%・68%→48.4% */
+  html.lx:not(#_j):not(#_k):not(#_l):not(#_m) body#derm section.hb-hero .hb-doctor-visual::after{background:
+    linear-gradient(90deg,color-mix(in srgb,var(--lx-dveil) 80.6%,transparent) 0%,color-mix(in srgb,var(--lx-dveil) 80%,transparent) 3.2%,
+      color-mix(in srgb,var(--lx-dveil) 20%,transparent) 45.2%,color-mix(in srgb,var(--lx-dveil) 0%,transparent) 67.7%),
+    linear-gradient(90deg,var(--lx-wall) 0%,var(--lx-wall) 25.8%,color-mix(in srgb,var(--lx-wall) 0%,transparent) 48.4%)!important}
+}
 
 /* ===== 見本用の小窓（サイトの部品ではない） ===== */
 #lxpanel{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:2147483000;
