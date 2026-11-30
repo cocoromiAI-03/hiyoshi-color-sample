@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="version" content="0.30.0">
+<title>日吉 ラグジュアリー配色の見本</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Zen+Old+Mincho:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#FAF7F2;--sand:#F2EBE0;--card:#FFFFFF;--ink:#2E2520;--sub:#66584C;--line:#E2D6C6;--gold:#7E6128;--deep:#2B1F17;--champ:#CFB78A;
+  --serif:"Zen Old Mincho","Yu Mincho","Hiragino Mincho ProN",serif;--en:"Cormorant Garamond","Zen Old Mincho",serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.8;font-size:15px}
+a{color:#6E4F1E}
+a:focus-visible,button:focus-visible{outline:2px solid #B08A45;outline-offset:2px}
+.hero{background:linear-gradient(118deg,#241A13 0%,#3A2A1F 55%,#5A4230 100%);color:#fff;border-bottom:1px solid rgba(207,183,138,.55)}
+.hero .in{max-width:1080px;margin:0 auto;padding:40px 16px 36px}
+.hero .en{font-family:var(--en);font-style:italic;color:#DCC497;letter-spacing:.18em;font-size:17px;margin:0 0 6px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(23px,3.4vw,34px);letter-spacing:.08em;line-height:1.5;margin:0 0 12px}
+.hero p{margin:0;color:rgba(255,255,255,.86);max-width:780px}
+.hero .note{margin-top:14px;font-size:13px;color:rgba(255,255,255,.72)}
+main{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.6vw,25px);letter-spacing:.08em;margin:0 0 4px;color:var(--deep)}
+.cap{font-family:var(--en);font-style:italic;color:var(--gold);letter-spacing:.16em;font-size:16px;margin:0 0 14px}
+.cap::before{content:"";display:inline-block;width:26px;height:1px;background:currentColor;opacity:.6;vertical-align:middle;margin-right:10px}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:22px 20px;margin:0 0 22px;box-shadow:0 14px 34px rgba(43,31,23,.05)}
+.lead{margin:0 0 6px}
+ul.plain{margin:0;padding-left:1.2em}
+ul.plain li{margin:4px 0}
+.pats-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 22px}
+.pats-nav a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:10px 12px}
+.pats-nav a:hover{border-color:var(--gold)}
+.pats-nav b{font-family:var(--en);font-size:20px;color:var(--gold);margin-right:6px}
+.pats-nav span{font-family:var(--serif);font-weight:600;font-size:14px}
+.pats-nav i{display:block;height:8px;margin-top:8px;border-radius:1px}
+.pat-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 6px}
+.pat-head .no{font-family:var(--en);font-size:34px;line-height:1;color:var(--gold)}
+.pat-desc{margin:0 0 12px;color:#3e352f}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:4px 8px 4px 4px}
+.chip i{width:26px;height:20px;border-radius:1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);flex:0 0 auto}
+.chip code{font:11.5px ui-monospace,Consolas,monospace;color:#7a6c60}
+.go{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:2px;text-decoration:none;font-weight:700;color:#fff;margin:0 8px 12px 0;letter-spacing:.06em}
+.go.alt{background:#fff!important;color:var(--deep);border:1px solid var(--line)}
+.top-shots{display:grid;grid-template-columns:3fr 1fr;gap:12px;align-items:start;margin:0 0 12px}
+.shot{display:block;border:1px solid var(--line);border-radius:2px;overflow:hidden;text-decoration:none;color:inherit;background:#fff}
+.shot:hover{border-color:var(--gold)}
+.shot img{display:block;width:100%;height:auto}
+.shot span{display:block;padding:5px 10px;font-size:13px;font-weight:700;border-top:1px solid var(--line)}
+.shot span small{font-weight:400;color:var(--sub);margin-left:6px}
+.dept-shots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.dept-shots .shot span{display:flex;align-items:center;gap:6px}
+.dept-shots .shot span i{width:10px;height:10px;border-radius:1px;flex:0 0 auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:middle}
+th{font-weight:700;color:var(--sub);font-size:12.5px;background:var(--bg)}
+td .sw{display:inline-flex;align-items:center;gap:6px;margin-right:10px;white-space:nowrap}
+td .sw i{display:inline-block;width:22px;height:16px;border-radius:1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+td code{font:11.5px ui-monospace,Consolas,monospace;color:#7a6c60}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.twocol h3{font-family:var(--serif);font-size:16px;margin:0 0 6px;letter-spacing:.06em}
+.small{font-size:13px;color:var(--sub)}
+footer{max-width:1080px;margin:0 auto;padding:0 16px 40px;font-size:12.5px;color:var(--sub)}
+@media (max-width:860px){.dept-shots{grid-template-columns:repeat(2,1fr)}.pats-nav{grid-template-columns:repeat(2,1fr)}.twocol{grid-template-columns:1fr}}
+@media (max-width:560px){.top-shots{grid-template-columns:1fr}.top-shots .shot.sp{max-width:240px}.table-wrap{overflow-x:auto}table{min-width:560px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+<p class="en">Luxury color proposals — v0.30.0</p>
+<h1>日吉サイト ラグジュアリー配色の見本（4パターン）</h1>
+<p>参考サイト（武蔵小杉の内視鏡クリニック）の色づかい——こげ茶の地、黄土色のゴールドの文字、角ばった茶のボタン、スクロールで透けるヘッダー——をまねて、<b>トップページと各科のページ（8ページ）</b>を4つの配色で作りました。完全な複製にならないよう、こころみらしさ（下の「こころみらしさ」）を足しています。</p>
+<p class="note">見本です（ログイン不要・検索よけあり）。<b>本番の日吉サイトは何も変えていません。</b>ページの中の左下の小窓で、パターンとページを切り替えられます。</p>
+</div></header>
+<main>
+
+<nav class="pats-nav" aria-label="パターンへ移動">
+<a href="#p1"><b>1</b><span>ショコラ × シャンパンゴールド</span><i style="background:linear-gradient(90deg,#2B1F17 0 50%,#CFB78A 50%)"></i></a>
+<a href="#p2"><b>2</b><span>ショコラ × 看板オレンジ</span><i style="background:linear-gradient(90deg,#2E1F17 0 50%,#AE5822 50%)"></i></a>
+<a href="#p3"><b>3</b><span>キャラメル × アンバー</span><i style="background:linear-gradient(90deg,#6E472A 0 50%,#F8CF8C 50%)"></i></a>
+<a href="#p4"><b>4</b><span>カフェラテ × ローズゴールド</span><i style="background:linear-gradient(90deg,#F5EBE4 0 50%,#A2664F 50%)"></i></a>
+</nav>
+
+<section class="box" aria-labelledby="how-h">
+<h2 id="how-h">見かた</h2>
+<p class="cap">How to view</p>
+<ul class="plain">
+<li>下の各パターンの画像を押すと、そのパターンでページが開きます。</li>
+<li>開いたページの<b>左下の小窓</b>で、パターン（1〜4）とページ（トップ・各科）を切り替えられます。小窓は「×」で小さくできます。</li>
+<li>少し下へスクロールすると、上のメニュー（ヘッダー）が透けて、下の写真や文字がすりガラスのようにぼけて見えます。画面下の予約ボタン（電話予約）や「PAGE TOP」も透けています。</li>
+<li>メニューの「ホーム」や各科へのリンクは見本の中で移動します。それ以外のリンクは本番のサイトに移動します。</li>
+</ul>
+</section>
+
+<!-- ===== パターン1 ===== -->
+<section class="box" id="p1" aria-labelledby="p1-h">
+<div class="pat-head"><span class="no">01</span><h2 id="p1-h">ショコラ × シャンパンゴールド</h2></div>
+<p class="cap">Chocolate &amp; champagne gold</p>
+<p class="pat-desc">参考サイトにいちばん近い王道の組み合わせ。最初の画面は深いこげ茶のグラデーションに、白とシャンパンゴールドの明朝体。地はアイボリーなので、ページ全体は重くなりすぎません。WEB予約は金茶。</p>
+<div class="chips">
+<span class="chip"><i style="background:#2B1F17"></i>こげ茶（ヘッダー・フッター）<code>#2B1F17</code></span>
+<span class="chip"><i style="background:#4B3426"></i>茶（ボタン）<code>#4B3426</code></span>
+<span class="chip"><i style="background:#7E6128"></i>ゴールド（文字）<code>#7E6128</code></span>
+<span class="chip"><i style="background:#CFB78A"></i>シャンパン（暗い地の上）<code>#CFB78A</code></span>
+<span class="chip"><i style="background:#FAF7F2"></i>アイボリー（地）<code>#FAF7F2</code></span>
+<span class="chip"><i style="background:linear-gradient(135deg,#8A6B2F,#6F5323)"></i>WEB予約<code>#8A6B2F</code></span>
+</div>
+<a class="go" style="background:linear-gradient(135deg,#8A6B2F,#6F5323)" href="top/?p=1">トップを開く</a>
+<div class="top-shots">
+<a class="shot" href="top/?p=1"><img src="img/top-p1.jpg" width="640" height="400" alt="パターン1のトップページ（パソコン）" loading="lazy"><span>トップ<small>パソコン</small></span></a>
+<a class="shot sp" href="top/?p=1"><img src="img/top-sp-p1.jpg" width="300" height="650" alt="パターン1のトップページ（スマホ）" loading="lazy"><span>トップ<small>スマホ</small></span></a>
+</div>
+<div class="dept-shots">
+<a class="shot" href="gastro/?p=1"><img src="img/gastro-p1.jpg" width="640" height="400" alt="パターン1の消化器内科" loading="lazy"><span><i style="background:#B9757C"></i>消化器内科</span></a>
+<a class="shot" href="general/?p=1"><img src="img/general-p1.jpg" width="640" height="400" alt="パターン1の総合内科" loading="lazy"><span><i style="background:#B88A2C"></i>総合内科</span></a>
+<a class="shot" href="ent/?p=1"><img src="img/ent-p1.jpg" width="640" height="400" alt="パターン1の耳鼻咽喉科" loading="lazy"><span><i style="background:#7A9849"></i>耳鼻咽喉科</span></a>
+<a class="shot" href="mental/?p=1"><img src="img/mental-p1.jpg" width="640" height="400" alt="パターン1の心療内科・精神科" loading="lazy"><span><i style="background:#4F6E99"></i>心療内科</span></a>
+<a class="shot" href="derm/?p=1"><img src="img/derm-p1.jpg" width="640" height="400" alt="パターン1の美容皮膚科" loading="lazy"><span><i style="background:#4A979E"></i>美容皮膚科</span></a>
+<a class="shot" href="checkups/?p=1"><img src="img/checkups-p1.jpg" width="640" height="400" alt="パターン1の健康診断" loading="lazy"><span><i style="background:#C47A58"></i>健康診断</span></a>
+<a class="shot" href="fever/?p=1"><img src="img/fever-p1.jpg" width="640" height="400" alt="パターン1の発熱外来" loading="lazy"><span><i style="background:#AC4248"></i>発熱外来</span></a>
+</div>
+</section>
+
+<!-- ===== パターン2 ===== -->
+<section class="box" id="p2" aria-labelledby="p2-h">
+<div class="pat-head"><span class="no">02</span><h2 id="p2-h">ショコラ × 看板オレンジ</h2></div>
+<p class="cap">Chocolate &amp; signature orange</p>
+<p class="pat-desc">1 の茶とゴールドに、こころみの看板の<b>オレンジ</b>を、落ち着いた柿色にして差し色に。最初の画面の左下からオレンジの光がにじみ、「直結0分」・番号・WEB予約・ヘッダーの上の細い線がオレンジ。茶で締まるので、オレンジでも子どもっぽくなりません。</p>
+<div class="chips">
+<span class="chip"><i style="background:#2E1F17"></i>こげ茶<code>#2E1F17</code></span>
+<span class="chip"><i style="background:#AE5822"></i>看板オレンジ（ボタン・WEB予約）<code>#AE5822</code></span>
+<span class="chip"><i style="background:#A4521F"></i>オレンジの文字<code>#A4521F</code></span>
+<span class="chip"><i style="background:#F2A65E"></i>暗い地の上のオレンジ<code>#F2A65E</code></span>
+<span class="chip"><i style="background:#7E6128"></i>ゴールド（英字・線）<code>#7E6128</code></span>
+<span class="chip"><i style="background:#FBF7F1"></i>アイボリー<code>#FBF7F1</code></span>
+</div>
+<a class="go" style="background:linear-gradient(135deg,#AE5822,#8E4619)" href="top/?p=2">トップを開く</a>
+<div class="top-shots">
+<a class="shot" href="top/?p=2"><img src="img/top-p2.jpg" width="640" height="400" alt="パターン2のトップページ（パソコン）" loading="lazy"><span>トップ<small>パソコン</small></span></a>
+<a class="shot sp" href="top/?p=2"><img src="img/top-sp-p2.jpg" width="300" height="650" alt="パターン2のトップページ（スマホ）" loading="lazy"><span>トップ<small>スマホ</small></span></a>
+</div>
+<div class="dept-shots">
+<a class="shot" href="gastro/?p=2"><img src="img/gastro-p2.jpg" width="640" height="400" alt="パターン2の消化器内科" loading="lazy"><span><i style="background:#B9757C"></i>消化器内科</span></a>
+<a class="shot" href="general/?p=2"><img src="img/general-p2.jpg" width="640" height="400" alt="パターン2の総合内科" loading="lazy"><span><i style="background:#B88A2C"></i>総合内科</span></a>
+<a class="shot" href="ent/?p=2"><img src="img/ent-p2.jpg" width="640" height="400" alt="パターン2の耳鼻咽喉科" loading="lazy"><span><i style="background:#7A9849"></i>耳鼻咽喉科</span></a>
+<a class="shot" href="mental/?p=2"><img src="img/mental-p2.jpg" width="640" height="400" alt="パターン2の心療内科・精神科" loading="lazy"><span><i style="background:#4F6E99"></i>心療内科</span></a>
+<a class="shot" href="derm/?p=2"><img src="img/derm-p2.jpg" width="640" height="400" alt="パターン2の美容皮膚科" loading="lazy"><span><i style="background:#4A979E"></i>美容皮膚科</span></a>
+<a class="shot" href="checkups/?p=2"><img src="img/checkups-p2.jpg" width="640" height="400" alt="パターン2の健康診断" loading="lazy"><span><i style="background:#C47A58"></i>健康診断</span></a>
+<a class="shot" href="fever/?p=2"><img src="img/fever-p2.jpg" width="640" height="400" alt="パターン2の発熱外来" loading="lazy"><span><i style="background:#AC4248"></i>発熱外来</span></a>
+</div>
+</section>
+
+<!-- ===== パターン3 ===== -->
+<section class="box" id="p3" aria-labelledby="p3-h">
+<div class="pat-head"><span class="no">03</span><h2 id="p3-h">キャラメル × アンバー</h2></div>
+<p class="cap">Caramel &amp; amber</p>
+<p class="pat-desc">1・2 より<b>明るい、あたたかい茶</b>。ヘッダーはキャラメル色の透け、最初の画面はキャラメルに琥珀色の光。いまのサイトの「オレンジがかった茶」を、べた塗りではなくグラデーションと重なりで品よくした方向です。WEB予約は琥珀色。</p>
+<div class="chips">
+<span class="chip"><i style="background:#6E4528"></i>キャラメル（ヘッダー）<code>#6E4528</code></span>
+<span class="chip"><i style="background:#8F5F38"></i>キャラメル（ボタン）<code>#8F5F38</code></span>
+<span class="chip"><i style="background:#9A5A1C"></i>琥珀の文字<code>#9A5A1C</code></span>
+<span class="chip"><i style="background:#F8CF8C"></i>暗い地の上の琥珀<code>#F8CF8C</code></span>
+<span class="chip"><i style="background:#A65E1F"></i>WEB予約<code>#A65E1F</code></span>
+<span class="chip"><i style="background:#FCF8F1"></i>クリーム（地）<code>#FCF8F1</code></span>
+</div>
+<a class="go" style="background:linear-gradient(135deg,#A65E1F,#864913)" href="top/?p=3">トップを開く</a>
+<div class="top-shots">
+<a class="shot" href="top/?p=3"><img src="img/top-p3.jpg" width="640" height="400" alt="パターン3のトップページ（パソコン）" loading="lazy"><span>トップ<small>パソコン</small></span></a>
+<a class="shot sp" href="top/?p=3"><img src="img/top-sp-p3.jpg" width="300" height="650" alt="パターン3のトップページ（スマホ）" loading="lazy"><span>トップ<small>スマホ</small></span></a>
+</div>
+<div class="dept-shots">
+<a class="shot" href="gastro/?p=3"><img src="img/gastro-p3.jpg" width="640" height="400" alt="パターン3の消化器内科" loading="lazy"><span><i style="background:#B9757C"></i>消化器内科</span></a>
+<a class="shot" href="general/?p=3"><img src="img/general-p3.jpg" width="640" height="400" alt="パターン3の総合内科" loading="lazy"><span><i style="background:#B88A2C"></i>総合内科</span></a>
+<a class="shot" href="ent/?p=3"><img src="img/ent-p3.jpg" width="640" height="400" alt="パターン3の耳鼻咽喉科" loading="lazy"><span><i style="background:#7A9849"></i>耳鼻咽喉科</span></a>
+<a class="shot" href="mental/?p=3"><img src="img/mental-p3.jpg" width="640" height="400" alt="パターン3の心療内科・精神科" loading="lazy"><span><i style="background:#4F6E99"></i>心療内科</span></a>
+<a class="shot" href="derm/?p=3"><img src="img/derm-p3.jpg" width="640" height="400" alt="パターン3の美容皮膚科" loading="lazy"><span><i style="background:#4A979E"></i>美容皮膚科</span></a>
+<a class="shot" href="checkups/?p=3"><img src="img/checkups-p3.jpg" width="640" height="400" alt="パターン3の健康診断" loading="lazy"><span><i style="background:#C47A58"></i>健康診断</span></a>
+<a class="shot" href="fever/?p=3"><img src="img/fever-p3.jpg" width="640" height="400" alt="パターン3の発熱外来" loading="lazy"><span><i style="background:#AC4248"></i>発熱外来</span></a>
+</div>
+</section>
+
+<!-- ===== パターン4 ===== -->
+<section class="box" id="p4" aria-labelledby="p4-h">
+<div class="pat-head"><span class="no">04</span><h2 id="p4-h">カフェラテ × ローズゴールド</h2></div>
+<p class="cap">Café latte &amp; rose gold</p>
+<p class="pat-desc"><b>いちばん明るく、やわらかい</b>高級感。ヘッダーは白いすりガラス（参考サイトの「茶の透け」を、こころみでは白で）。最初の画面はラテ色、差し色はローズゴールド。暗い区画はモカ色で、黒っぽくなりません。</p>
+<div class="chips">
+<span class="chip"><i style="background:rgba(251,248,245,.94)"></i>白いすりガラス（ヘッダー）</span>
+<span class="chip"><i style="background:#4E3F37"></i>モカ（文字・フッター）<code>#4E3F37</code></span>
+<span class="chip"><i style="background:#8C5A47"></i>ローズゴールドの文字<code>#8C5A47</code></span>
+<span class="chip"><i style="background:#A2664F"></i>WEB予約<code>#A2664F</code></span>
+<span class="chip"><i style="background:#EDDDD2"></i>ラテ<code>#EDDDD2</code></span>
+<span class="chip"><i style="background:#FAF6F2"></i>地<code>#FAF6F2</code></span>
+</div>
+<a class="go" style="background:linear-gradient(135deg,#A2664F,#85503D)" href="top/?p=4">トップを開く</a>
+<div class="top-shots">
+<a class="shot" href="top/?p=4"><img src="img/top-p4.jpg" width="640" height="400" alt="パターン4のトップページ（パソコン）" loading="lazy"><span>トップ<small>パソコン</small></span></a>
+<a class="shot sp" href="top/?p=4"><img src="img/top-sp-p4.jpg" width="300" height="650" alt="パターン4のトップページ（スマホ）" loading="lazy"><span>トップ<small>スマホ</small></span></a>
+</div>
+<div class="dept-shots">
+<a class="shot" href="gastro/?p=4"><img src="img/gastro-p4.jpg" width="640" height="400" alt="パターン4の消化器内科" loading="lazy"><span><i style="background:#B9757C"></i>消化器内科</span></a>
+<a class="shot" href="general/?p=4"><img src="img/general-p4.jpg" width="640" height="400" alt="パターン4の総合内科" loading="lazy"><span><i style="background:#B88A2C"></i>総合内科</span></a>
+<a class="shot" href="ent/?p=4"><img src="img/ent-p4.jpg" width="640" height="400" alt="パターン4の耳鼻咽喉科" loading="lazy"><span><i style="background:#7A9849"></i>耳鼻咽喉科</span></a>
+<a class="shot" href="mental/?p=4"><img src="img/mental-p4.jpg" width="640" height="400" alt="パターン4の心療内科・精神科" loading="lazy"><span><i style="background:#4F6E99"></i>心療内科</span></a>
+<a class="shot" href="derm/?p=4"><img src="img/derm-p4.jpg" width="640" height="400" alt="パターン4の美容皮膚科" loading="lazy"><span><i style="background:#4A979E"></i>美容皮膚科</span></a>
+<a class="shot" href="checkups/?p=4"><img src="img/checkups-p4.jpg" width="640" height="400" alt="パターン4の健康診断" loading="lazy"><span><i style="background:#C47A58"></i>健康診断</span></a>
+<a class="shot" href="fever/?p=4"><img src="img/fever-p4.jpg" width="640" height="400" alt="パターン4の発熱外来" loading="lazy"><span><i style="background:#AC4248"></i>発熱外来</span></a>
+</div>
+</section>
+
+<section class="box" aria-labelledby="dept-h">
+<h2 id="dept-h">各科の色（4パターン共通）</h2>
+<p class="cap">Department colors</p>
+<p class="lead">色の系統（内科＝黄、消化器＝ピンク、耳鼻＝緑…）は変えずに、茶とゴールドになじむよう、彩度をおさえた<b>アンティーク調</b>にしました。どのパターンの茶とも合うので、パターンを替えても各科の色は同じです。各科のページでは、最初の画面が「科の濃い色 → 科の色」のグラデーションになり、上のメニューの2段目に科の色の細い線が入ります。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>科</th><th>6月の色（見本の元）</th><th>新しい色（面・ボタン）</th><th>新しい色（文字・濃い面）</th></tr></thead>
+<tbody>
+<tr><td>総合内科（黄）</td><td><span class="sw"><i style="background:#F8B62D"></i><code>#F8B62D</code></span></td><td><span class="sw"><i style="background:#B88A2C"></i><code>#B88A2C</code></span>はちみつ色</td><td><span class="sw"><i style="background:#85621A"></i><code>#85621A</code></span></td></tr>
+<tr><td>消化器内科（ピンク）</td><td><span class="sw"><i style="background:#FFA0A7"></i><code>#FFA0A7</code></span></td><td><span class="sw"><i style="background:#B9757C"></i><code>#B9757C</code></span>くすみローズ</td><td><span class="sw"><i style="background:#9C4E57"></i><code>#9C4E57</code></span></td></tr>
+<tr><td>耳鼻咽喉科（緑）</td><td><span class="sw"><i style="background:#81B732"></i><code>#81B732</code></span></td><td><span class="sw"><i style="background:#7A9849"></i><code>#7A9849</code></span>オリーブ</td><td><span class="sw"><i style="background:#567529"></i><code>#567529</code></span></td></tr>
+<tr><td>心療内科・精神科（青）</td><td><span class="sw"><i style="background:#0A65AC"></i><code>#0A65AC</code></span></td><td><span class="sw"><i style="background:#4F6E99"></i><code>#4F6E99</code></span>スレートブルー</td><td><span class="sw"><i style="background:#3C5A88"></i><code>#3C5A88</code></span></td></tr>
+<tr><td>美容皮膚科（水色）</td><td><span class="sw"><i style="background:#4FBAC9"></i><code>#4FBAC9</code></span></td><td><span class="sw"><i style="background:#4A979E"></i><code>#4A979E</code></span>くすみティール</td><td><span class="sw"><i style="background:#2D777D"></i><code>#2D777D</code></span></td></tr>
+<tr><td>健康診断（コーラル）</td><td><span class="sw"><i style="background:#F29C78"></i><code>#F29C78</code></span></td><td><span class="sw"><i style="background:#C47A58"></i><code>#C47A58</code></span>テラコッタ</td><td><span class="sw"><i style="background:#A2522E"></i><code>#A2522E</code></span></td></tr>
+<tr><td>発熱外来（赤）</td><td><span class="sw"><i style="background:#E60012"></i><code>#E60012</code></span></td><td><span class="sw"><i style="background:#AC4248"></i><code>#AC4248</code></span>ガーネット</td><td><span class="sw"><i style="background:#9E3940"></i><code>#9E3940</code></span></td></tr>
+</tbody></table></div>
+<p class="small">「文字」の色は白い地で 4.5:1 以上（読みやすさの基準）。「面」の色は白い文字を乗せても読めるよう、6月の色より少し深くしています。</p>
+</section>
+
+<section class="box" aria-labelledby="orig-h">
+<h2 id="orig-h">まねたところ・こころみらしさ</h2>
+<p class="cap">Reference &amp; originality</p>
+<div class="twocol">
+<div>
+<h3>参考サイトからまねたもの（色と部品の作りだけ）</h3>
+<ul class="plain">
+<li>こげ茶の地に、黄土色のゴールドの文字</li>
+<li>角ばった四角いボタン（丸いボタンをやめた）、細い金の枠</li>
+<li>スクロールすると透ける上のメニュー（参考は 70% の透け）</li>
+<li>半透明の四角い「PAGE TOP」</li>
+<li>明朝体の見出し、アイボリーの地、こげ茶の区画とフッター</li>
+</ul>
+<p class="small">画像・文章・ロゴ・プログラムは使っていません。</p>
+</div>
+<div>
+<h3>こころみらしさ（オリジナル）</h3>
+<ul class="plain">
+<li><b>すりガラスの透け</b>を、ヘッダーだけでなく、最初の画面の科の札、お問い合わせのカード、画面下の電話予約ボタン、各科の2段目のメニューにも</li>
+<li>見出しの下に<b>英字のイタリック</b>（参考サイトの大きな英字の見出しを、小さく品よく）</li>
+<li>各科を<b>細い色の線</b>で見分ける（科の札の左・症状別ガイドのカードの上・各科のフッターの上）</li>
+<li>最初の画面のグラデーションに<b>細い金の光</b>（各科のページ）</li>
+<li>看板の<b>オレンジ</b>（パターン2・3）、白いすりガラスのヘッダー（パターン4）</li>
+<li>暗くしすぎない：地はアイボリー／クリーム、パターン3・4は明るい最初の画面</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="box" aria-labelledby="chk-h">
+<h2 id="chk-h">確認したこと（2026-11-30）</h2>
+<p class="cap">Checked</p>
+<ul class="plain">
+<li>8ページ × 4パターン（32通り）を、幅1280px と 375px（スマホ）で開き、<b>文字と背景の色の差（読みやすさ）を機械で全部測りました</b>。トップは4パターンとも基準未満 0。各科も、写真の上の白い文字（もとの作りのまま・機械では写真を背景として測れないもの）を除いて基準未満 0 になるよう色を調整しました。</li>
+<li>スマホの幅で横にはみ出すページなし（32通り）。</li>
+<li>上のメニューの透け（スクロール後）、すりガラスのぼかし、左下の小窓での切り替え・ページ移動を実際に動かして確認。</li>
+</ul>
+</section>
+
+<section class="box" aria-labelledby="lim-h">
+<h2 id="lim-h">わかっている限界</h2>
+<p class="cap">Notes</p>
+<ul class="plain">
+<li>見本の中だけの変更です。本番の日吉サイトは何も変えていません。本番に入れるときは、テーマのCSSの差し替え案を作り、院長の確認をとってからになります。</li>
+<li>写真・イラスト・ロゴ（画像の中の色）は変えていません。お問い合わせの丸いアイコンだけ、画像の色味をおさえて金茶にしています。</li>
+<li>見出しの明朝体（Zen Old Mincho）は Google Fonts から読み込んでいます。スマホでは、上のメニューの医院名だけ今の書体のままです（明朝体だと幅が足りず2行に折れるため）。</li>
+<li>心療内科のページは、今の本番と同じく最初の画面がページの途中にあります（開始時期未定の案内が先）。</li>
+<li>各科の色は4パターン共通です。パターンを決めたあとに、各科の色だけ調整することもできます。</li>
+</ul>
+</section>
+</main>
+<footer>日吉駅前こころみクリニック 配色見本 v0.30.0（見本・本番ではありません）</footer>
+</body>
+</html>

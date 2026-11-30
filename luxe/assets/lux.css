@@ -1,0 +1,372 @@
+/* ラグジュアリー配色の見本 v0.30.0（2026-11-30）— sample.css の直後に読み込む
+   参考：https://www.musashikosugi-naishikyo.com/ の色づかい（こげ茶の地・黄土色のゴールドの文字・角ばった茶のボタン・
+   スクロールで透けるヘッダー・半透明の PAGE TOP）。色と部品の作りだけを参考にし、画像・文章・コードは使っていない。
+   こころみらしさ：明朝体＋英字のイタリック、ガラスのような透け（すりガラス）を区画・カード・予約バーにも、各科の色の細い線、
+   看板のオレンジ（パターン2・3）。暗くしすぎないよう、地はアイボリー／クリーム、パターン3・4は明るい最初の画面。
+
+   パターン（html.lx1〜lx4。?p=1〜4）
+     1 ショコラ × シャンパンゴールド … 参考サイトにいちばん近い王道。こげ茶＋黄土色のゴールド＋アイボリー
+     2 ショコラ × 看板オレンジ       … 1 の茶とゴールドに、看板のオレンジ（落ち着いた柿色）を差し色に
+     3 キャラメル × アンバー         … 明るめ。キャラメル色の透けるヘッダー、クリームの最初の画面、琥珀色の差し色
+     4 カフェラテ × ローズゴールド   … いちばん明るい。白いすりガラスのヘッダー、ラテ色の地、ローズゴールドの差し色
+   各科の色（全パターン共通）：系統は今のまま（内科＝黄、消化器＝ピンク、耳鼻＝緑、心療内科＝青、美容皮膚科＝水色、健診＝コーラル、
+     発熱外来＝赤）で、茶とゴールドになじむ、彩度をおさえたアンティーク調に。*-text は白地で 4.5:1 以上、*-main は白い文字で 3:1 以上 */
+
+/* ===== 1. 色の変数 ===== */
+html.lx{
+  --lx-serif:"Zen Old Mincho","Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif JP",serif;
+  --lx-en:"Cormorant Garamond","Zen Old Mincho",serif;
+  /* 各科（アンティーク調） */
+  --jgeneral-main:#B88A2C;--jgeneral-text:#85621A;--jgeneral-fill:#85621A;--jgeneral-dark:#5A4212;--jgeneral-soft:#F6EEDC;
+  --jgastro-main:#B9757C;--jgastro-text:#9C4E57;--jgastro-fill:#9C4E57;--jgastro-dark:#6A333A;--jgastro-soft:#F6E9E8;
+  --jent-main:#7A9849;--jent-text:#567529;--jent-fill:#567529;--jent-dark:#3A511C;--jent-soft:#EEF2E4;
+  --jmental-main:#4F6E99;--jmental-text:#3C5A88;--jmental-fill:#3C5A88;--jmental-dark:#24385A;--jmental-soft:#E8EDF4;
+  --jderm-main:#4A979E;--jderm-text:#2D777D;--jderm-fill:#2D777D;--jderm-dark:#1C5357;--jderm-soft:#E5F1F1;
+  --jcheckups-main:#C47A58;--jcheckups-text:#A2522E;--jcheckups-fill:#A2522E;--jcheckups-dark:#6E3820;--jcheckups-soft:#F7EAE3;
+  --jfever-main:#AC4248;--jfever-text:#9E3940;--jfever-fill:#9E3940;--jfever-dark:#6E262B;--jfever-soft:#F6E6E6;
+  /* テーマの固定色（--jc-元の色）を各科の新しい色へ */
+  --jc-FFA0A7:var(--jgastro-main);--jc-F89098:var(--jgastro-text);--jc-B82834:var(--jgastro-dark);
+  --jc-F8B62D:var(--jgeneral-main);--jc-FFAC00:var(--jgeneral-text);--jc-9E6240:var(--jgeneral-dark);
+  --jc-81B732:var(--jent-main);--jc-0B6E4F:var(--jent-dark);
+  --jc-0A65AC:var(--jmental-main);--jc-04052E:var(--jmental-dark);
+  --jc-4FBAC9:var(--jderm-main);--jc-166088:var(--jderm-dark);
+  --jc-F29C78:var(--jcheckups-main);--jc-BA4D20:var(--jcheckups-text);
+  --jc-E60012:var(--jfever-main);--jc-B4000E:var(--jfever-dark);
+  --jc-F02840:#A4434A;--jc-DE2038:#A4434A;--jc-E81820:#9E3940;--jc-E04020:#A4434A;
+}
+/* パターンごとの基調色
+   deep=いちばん濃い茶 / brown=ボタン / gold=明るい地の上の金の文字（4.5:1 以上）/ champ=暗い地の上の淡い金 /
+   ivory・sand=地 / ink=本文 / accent=WEB予約などの差し色 / hd=ヘッダー / fv=トップの最初の画面 / band=濃い区画 / foot=フッター */
+html.lx1{
+  --lx-deep:#2B1F17;--lx-deep-rgb:43,31,23;--lx-brown:#4B3426;--lx-mid:#6E5038;
+  --lx-gold:#7E6128;--lx-champ:#CFB78A;--lx-champ-rgb:207,183,138;
+  --lx-ivory:#FAF7F2;--lx-sand:#F2EBE0;--lx-ink:#2E2520;--lx-sub:#66584C;--lx-line:#DCCFBC;
+  --lx-accent:#8A6B2F;--lx-accent2:#6F5323;--lx-on-accent:#FFFFFF;--lx-em:#7E6128;
+  --lx-hd-bg:rgba(43,31,23,.95);--lx-hd-bg-s:rgba(43,31,23,.68);--lx-hd-ink:#FFFFFF;--lx-hd-line:rgba(207,183,138,.5);--lx-hd-hover:#E2CDA2;
+  --lx-fv-bg:linear-gradient(118deg,#241A13 0%,#3A2A1F 52%,#56402F 100%);--lx-fv-ink:#FFFFFF;--lx-fv-sub:rgba(255,255,255,.8);--lx-fv-hl:#DCC497;
+  --lx-fv-card:rgba(255,255,255,.07);--lx-fv-card-line:rgba(207,183,138,.38);--lx-fv-card-ink:#FFFFFF;--lx-fv-edge:#56402F;
+  --lx-band:linear-gradient(135deg,#271C15 0%,#3D2B20 60%,#4E3828 100%);--lx-on-band:#FFFFFF;--lx-on-band-sub:#DCC497;
+  --lx-foot:linear-gradient(180deg,#2B1F17 0%,#1F1611 100%);
+}
+html.lx2{
+  --lx-deep:#2E1F17;--lx-deep-rgb:46,31,23;--lx-brown:#4E3324;--lx-mid:#70492F;
+  --lx-gold:#7E6128;--lx-champ:#D9BC8C;--lx-champ-rgb:217,188,140;
+  --lx-ivory:#FBF7F1;--lx-sand:#F4EADD;--lx-ink:#2F241E;--lx-sub:#67574A;--lx-line:#E2D0BA;
+  --lx-accent:#AE5822;--lx-accent2:#8E4619;--lx-on-accent:#FFFFFF;--lx-em:#A4521F;
+  --lx-hd-bg:rgba(46,31,23,.95);--lx-hd-bg-s:rgba(46,31,23,.68);--lx-hd-ink:#FFFFFF;--lx-hd-line:rgba(232,140,74,.75);--lx-hd-hover:#F2B27A;
+  --lx-fv-bg:radial-gradient(110% 95% at 0% 100%,rgba(200,105,44,.42) 0%,rgba(200,105,44,0) 58%),linear-gradient(118deg,#2A1B13 0%,#432A1C 50%,#7A4322 100%);
+  --lx-fv-ink:#FFFFFF;--lx-fv-sub:rgba(255,255,255,.8);--lx-fv-hl:#F2A65E;
+  --lx-fv-card:rgba(255,255,255,.07);--lx-fv-card-line:rgba(242,166,94,.42);--lx-fv-card-ink:#FFFFFF;--lx-fv-edge:#7A4322;
+  --lx-band:linear-gradient(135deg,#2A1C14 0%,#46301F 55%,#6A3F22 100%);--lx-on-band:#FFFFFF;--lx-on-band-sub:#F2B27A;
+  --lx-foot:linear-gradient(180deg,#2E1F17 0%,#21160F 100%);
+}
+html.lx3{
+  --lx-deep:#4A3022;--lx-deep-rgb:74,48,34;--lx-brown:#6E4528;--lx-mid:#8F5F38;
+  --lx-gold:#80601F;--lx-champ:#EBD3A6;--lx-champ-rgb:235,211,166;
+  --lx-ivory:#FCF8F1;--lx-sand:#F7EDDD;--lx-ink:#3A2A20;--lx-sub:#6B5848;--lx-line:#E8D6BC;
+  --lx-accent:#A65E1F;--lx-accent2:#864913;--lx-on-accent:#FFFFFF;--lx-em:#9A5A1C;
+  --lx-hd-bg:rgba(110,69,40,.94);--lx-hd-bg-s:rgba(110,69,40,.7);--lx-hd-ink:#FFFFFF;--lx-hd-line:rgba(240,194,126,.7);--lx-hd-hover:#F6D8A6;
+  --lx-fv-bg:radial-gradient(100% 90% at 100% 0%,rgba(246,200,130,.38) 0%,rgba(246,200,130,0) 60%),linear-gradient(118deg,#583820 0%,#6E472A 52%,#82552F 100%);
+  --lx-fv-ink:#FFFFFF;--lx-fv-sub:#F3E9DF;--lx-fv-hl:#F8CF8C;
+  --lx-fv-card:rgba(255,255,255,.08);--lx-fv-card-line:rgba(248,207,140,.5);--lx-fv-card-ink:#FFFFFF;--lx-fv-edge:#82552F;
+  --lx-band:linear-gradient(135deg,#5A3922 0%,#6E472A 55%,#80522E 100%);--lx-on-band:#FFFFFF;--lx-on-band-sub:#F6D8A6;
+  --lx-foot:linear-gradient(180deg,#5A3A26 0%,#47301F 100%);
+}
+html.lx4{
+  --lx-deep:#4E3F37;--lx-deep-rgb:78,63,55;--lx-brown:#6A5548;--lx-mid:#8E776A;
+  --lx-gold:#8C5A47;--lx-champ:#E7CBB9;--lx-champ-rgb:231,203,185;
+  --lx-ivory:#FAF6F2;--lx-sand:#F3EAE3;--lx-ink:#3B302A;--lx-sub:#6E6058;--lx-line:#E5D6CB;
+  --lx-accent:#A2664F;--lx-accent2:#85503D;--lx-on-accent:#FFFFFF;--lx-em:#8C5A47;
+  --lx-hd-bg:rgba(251,248,245,.94);--lx-hd-bg-s:rgba(251,248,245,.72);--lx-hd-ink:#4E3F37;--lx-hd-line:rgba(162,102,79,.45);--lx-hd-hover:#94604C;
+  --lx-fv-bg:radial-gradient(90% 80% at 100% 0%,rgba(226,180,158,.35) 0%,rgba(226,180,158,0) 60%),linear-gradient(118deg,#FCF9F6 0%,#F5EBE4 55%,#EDDDD2 100%);
+  --lx-fv-ink:#4E3F37;--lx-fv-sub:#6E6058;--lx-fv-hl:#94604C;
+  --lx-fv-card:rgba(255,255,255,.68);--lx-fv-card-line:rgba(162,102,79,.26);--lx-fv-card-ink:#3B302A;--lx-fv-edge:#EDDDD2;
+  --lx-band:linear-gradient(135deg,#4E3F37 0%,#5D4C42 55%,#6A574B 100%);--lx-on-band:#FFFFFF;--lx-on-band-sub:#F0D6C6;
+  --lx-foot:linear-gradient(180deg,#4E3F37 0%,#3E322B 100%);
+}
+/* トップ（body に id が無いのはトップだけ）の色：面＝茶（2〜4は差し色）／文字＝金（2〜4は差し色の濃い色）／濃い面＝こげ茶。
+   サイトが :root で使う変数（予約ボタンのアイコンなど）にも効くよう html にも置く */
+html.lx:has(>body:not([id])),html.lx body:not([id]){
+  --jt-main:var(--lx-brown);--jt-text:var(--lx-gold);--jt-fill:var(--lx-deep);--jt-dark:var(--lx-deep);--jt-tint:var(--lx-champ);
+  --reservation-primary:var(--lx-accent)!important;--reservation-primary-hover:var(--lx-accent2)!important;--reservation-on-primary:var(--lx-on-accent)!important;
+  --hiyoshi-global-header-bg:var(--lx-deep)!important;
+}
+html.lx2:has(>body:not([id])),html.lx2 body:not([id]){--jt-main:var(--lx-accent);--jt-text:var(--lx-em)}
+html.lx3:has(>body:not([id])),html.lx3 body:not([id]){--jt-main:var(--lx-mid);--jt-text:var(--lx-em)}
+html.lx4:has(>body:not([id])),html.lx4 body:not([id]){--jt-main:var(--lx-accent);--jt-text:var(--lx-em)}
+/* 予約まわりの文字色の変数（関連記事の見出し・地域のリンクなど）。テーマが 6月のピンク #FFA0A7 を入れているので置き直す */
+html.lx:has(>body:not([id])),html.lx body:not([id]){--reservation-secondary-text:var(--lx-gold)!important}
+html.lx:has(>body[id]),html.lx body[id]{--reservation-secondary-text:var(--jt-text)!important}
+/* :root で --jt-*（＝トップの色）から作られる変数が 6月のピンクのまま残らないよう、トップの色そのものもパターンの色に */
+html.lx{--jtop-main:var(--lx-brown);--jtop-text:var(--lx-gold);--jtop-fill:var(--lx-deep);--jtop-dark:var(--lx-deep)}
+/* 各科の見出しの文字色の変数（テーマが科ごとに直接の色 #DF6E7B・#709E2B などで書いている）を科の濃い色に */
+html.lx body[id]{--accent-text-lg:var(--jt-text)!important;--accent-text-sm:var(--jt-text)!important;--color-yellow-text-lg:var(--jt-text)!important;--color-yellow-text-sm:var(--jt-text)!important}
+/* 各科のページは、予約ボタン（WEB予約）はパターンの差し色、ほかは科の色 */
+html.lx body[id]{--reservation-primary:var(--lx-accent)!important;--reservation-primary-hover:var(--lx-accent2)!important;--reservation-on-primary:var(--lx-on-accent)!important}
+
+/* ===== 2. 全ページ共通：地・書体・見出し ===== */
+html.lx body{background-color:var(--lx-ivory)!important;color:var(--lx-ink)}
+html.lx body::selection{background:rgba(var(--lx-champ-rgb),.45)}
+/* 見出しは明朝体。本文・メニュー・表はテーマの書体のまま（明朝体は字の幅が広く、メニューが2行になるため） */
+html.lx main :is(h1,h2,h3),html.lx :is(section.contact,section.access,section.group,section.f-Service) :is(h2,h3),
+html.lx #mainimage .hero-heading :is(.location,.hours),html.lx #front-top .div-cta :is(h1,h2,.p-catch,.catch){
+  font-family:var(--lx-serif)!important;font-weight:600!important;letter-spacing:.06em;font-feature-settings:"palt"}
+html.lx main :is(h1,h2,h3){line-break:strict}
+/* 区画の見出し：日本語は明朝体、下の英字はイタリックの金（参考サイトの大きな英字の見出しを、こころみでは小さく品よく） */
+html.lx .title>h2{color:var(--lx-ink)!important;letter-spacing:.1em}
+html.lx .title>p{font-family:var(--lx-en)!important;font-style:italic;font-weight:500!important;font-size:17px!important;letter-spacing:.16em!important;
+  color:var(--lx-gold)!important;text-transform:none}
+html.lx .title>p::before,html.lx .title>p::after{content:"";display:inline-block;width:28px;height:1px;background:currentColor;opacity:.55;vertical-align:middle;margin:0 12px}
+/* トップの見出しの色：パターン2〜4は差し色の濃い色、1は墨（金は英字だけ） */
+html.lx:not(.lx1) body:not([id]) main .title>h2{color:var(--lx-deep)!important}
+
+/* ===== 3. ヘッダー（上のグロナビ）：茶のすりガラス。スクロールしたら透けを強める =====
+   各科のページの帯はテーマの @layer clinicHeaderDesktop（!important）が決める。sample.css が先に宣言した jsample 層に追記して勝つ */
+@layer jsample{
+  html.lx #header:not(:has(.div-header-global)),html.lx #header .div-header-global{
+    background:var(--lx-hd-bg)!important;color:var(--lx-hd-ink)!important;box-shadow:inset 0 -1px 0 var(--lx-hd-line)!important;transition:background-color .35s ease}
+  html.lx.lx-scrolled #header:not(:has(.div-header-global)),html.lx.lx-scrolled #header .div-header-global{background:var(--lx-hd-bg-s)!important}
+  html.lx #header .nav-header-global{background-color:var(--lx-hd-bg)!important;color:var(--lx-hd-ink)!important}
+  /* 文字の色も層の中で（テーマの層 clinicHeaderDesktop が 1100px 以上で文字色を !important で決めるため） */
+  html.lx #header :is(.div-header-global,.inner,.nav-header-global) :is(a,p,span,.p-title,.p-title a,li,summary){color:var(--lx-hd-ink)!important}
+  html.lx #header :is(.div-header-global,.inner,.nav-header-global) :is(a:hover,a:focus-visible){color:var(--lx-hd-hover)!important}
+}
+html.lx:not(#_j) header#header:not(:has(.div-header-global)){background-color:var(--lx-hd-bg)!important;color:var(--lx-hd-ink)!important}
+html.lx:not(#_j) header#header:has(.div-header-global){background-color:transparent!important}
+html.lx.lx-scrolled:not(#_j) header#header:not(:has(.div-header-global)){background-color:var(--lx-hd-bg-s)!important}
+html.lx:not(#_j) #header :is(.div-header-global,.nav-header-global){background-color:var(--lx-hd-bg)!important;color:var(--lx-hd-ink)!important}
+html.lx.lx-scrolled:not(#_j) #header .div-header-global{background-color:var(--lx-hd-bg-s)!important}
+/* すりガラス：箱ではなく疑似要素に付ける（箱に付けるとスマホで開くメニューの位置の基準が変わるおそれ） */
+html.lx #header:not(:has(.div-header-global))>.inner,html.lx #header .div-header-global{position:relative;isolation:isolate}
+html.lx #header:not(:has(.div-header-global))::after,html.lx #header .div-header-global::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+html.lx #header:not(:has(.div-header-global)){isolation:isolate}
+html.lx:not(#_j) #header :is(.div-header-global,.inner) :is(a,p,span,.p-title,.p-title a,li){color:var(--lx-hd-ink)!important}
+html.lx:not(#_j) #header :is(.div-header-global,.inner) :is(a:hover,a:focus-visible){color:var(--lx-hd-hover)!important}
+html.lx:not(#_j) #header .div-header-global .button-menu{color:var(--lx-hd-ink)!important}
+html.lx:not(#_j) #header .div-header-global .button-menu::before,html.lx:not(#_j) #header .div-header-global .button-menu::after,
+html.lx:not(#_j) #header .div-header-global .button-menu .text{background-color:var(--lx-hd-ink)!important}
+html.lx:not(#_j) #header .nav-header-global :is(a,span,summary,li){color:var(--lx-hd-ink)!important}
+@media (min-width:1024px),(min-width:769px) and (orientation:landscape){html.lx:not(#_j) #header .nav-header-global{background-color:transparent!important}}
+/* ヘッダーの医院名の明朝体はパソコンの幅だけ（スマホでは字の幅が広く、2行に折れたり末尾が切れたりするため） */
+@media (min-width:1024px){html.lx #header .div-header-global .p-title,html.lx #header .hd-home{font-family:var(--lx-serif)!important;letter-spacing:.06em}}
+/* 白いすりガラスのヘッダー（パターン4）では、上の細い線をローズゴールドに */
+html.lx4:not(#_j) #header:not(:has(.div-header-global)),html.lx4:not(#_j) #header .div-header-global{box-shadow:inset 0 -1px 0 var(--lx-hd-line),0 1px 12px rgba(78,63,55,.06)!important}
+/* パターン2：看板のオレンジの細い線をヘッダーの上に */
+html.lx2:not(#_j) #header:not(:has(.div-header-global)),html.lx2:not(#_j) #header .div-header-global{box-shadow:inset 0 2px 0 #C8692C,inset 0 -1px 0 var(--lx-hd-line)!important}
+/* 各科のページの2段目（科の名前と診療メニュー）：アイボリーのすりガラス＋科の色の線 */
+html.lx:not(#_j) #header .div-header-local{background-color:rgba(250,247,242,.9)!important;border-bottom:2px solid var(--jt-main)!important;transition:background-color .35s ease}
+html.lx.lx-scrolled:not(#_j) #header .div-header-local{background-color:rgba(250,247,242,.74)!important}
+html.lx #header .div-header-local{position:relative;isolation:isolate}
+html.lx #header .div-header-local::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html.lx:not(#_j) #header .div-header-local .div-header-local-body{background-color:transparent!important}
+html.lx:not(#_j) #header .div-header-local :is(.h-title,.h-title a){color:var(--jt-text)!important;font-family:var(--lx-serif)!important;letter-spacing:.08em}
+html.lx:not(#_j) #header .div-header-local .button-menu{background:var(--jt-fill)!important;border-color:var(--jt-fill)!important;color:#FFFFFF!important;border-radius:2px!important}
+
+/* ===== 4. ボタン・リンクの形：角ばった四角（参考サイト）、細い金の枠 ===== */
+html.lx:not(#_j) :is(.btn>a,.top-service-link>a,.top-guide-cta__button,.top-guide-cta__related>a,.a-button,.a-button-cta-web,.a-button-cta-line,.a-button-cta-schedule,.button-menu){border-radius:2px!important}
+html.lx:not(#_j) .ux-quick-links ul>li>a{border-radius:2px!important;background:rgba(255,255,255,.7)!important;border-color:var(--lx-line)!important;color:var(--lx-ink)!important}
+html.lx:not(#_j) .ux-quick-links ul>li>a:hover{border-color:var(--lx-gold)!important;color:var(--lx-gold)!important}
+
+/* ===== 5. 画面下の予約バー・右下に浮くボタン・PAGE TOP ===== */
+/* スクリプトが style 属性に var() を !important で書くので、色そのものではなく変数を置き直す */
+html.lx #cta,html.lx #cta *{--reservation-sticky-primary:var(--lx-accent);--reservation-sticky-text:var(--lx-on-accent)}
+html.lx:not(#_j) #cta.reservation-sticky-ui .reservation-sticky-web{background:linear-gradient(135deg,var(--lx-accent),var(--lx-accent2))!important;color:var(--lx-on-accent)!important;border-color:transparent!important}
+html.lx:not(#_j) #cta.reservation-sticky-ui a.a-button-cta-web{background:linear-gradient(135deg,var(--lx-accent),var(--lx-accent2))!important;border-color:transparent!important}
+html.lx:not(#_j) #cta.reservation-sticky-ui :is(a.a-button-cta-line,.reservation-sticky-line){background:rgba(8,110,52,.92)!important;border-color:transparent!important}
+html.lx:not(#_j) #cta.reservation-sticky-ui :is(a.a-button-cta-schedule,.reservation-sticky-schedule,.reservation-sticky-tel){background:rgba(255,255,255,.72)!important;color:var(--lx-deep)!important;
+  border:1px solid rgba(var(--lx-champ-rgb),.9)!important;-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)}
+html.lx:not(#_j) #cta.reservation-sticky-ui :is(a.a-button-cta-schedule,.reservation-sticky-schedule,.reservation-sticky-tel) *{color:var(--lx-deep)!important}
+html.lx:not(#_j) #cta.reservation-sticky-ui a{border-radius:2px!important;letter-spacing:.06em}
+html.lx:not(#_j) #cta.reservation-sticky-ui a.reservation-desktop-only{box-shadow:0 8px 22px rgba(var(--lx-deep-rgb),.22)!important}
+@media (max-width:1023px){html.lx:not(#_j) #cta.reservation-sticky-ui{background:rgba(var(--lx-deep-rgb),.55)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}}
+/* 美容皮膚科だけは独自の下のバー（.hb-mobile-bar。WEB予約＝キレイパス）。WEB予約は差し色、メニュー・料金は白いすりガラス */
+html.lx:not(#_j) nav.hb-mobile-bar a{border-radius:2px!important}
+html.lx:not(#_j) nav.hb-mobile-bar a.hb-mobile-bar__line{background:linear-gradient(135deg,var(--lx-accent),var(--lx-accent2))!important;color:var(--lx-on-accent)!important;border-color:transparent!important}
+html.lx:not(#_j) nav.hb-mobile-bar a.hb-mobile-bar__line *{color:var(--lx-on-accent)!important}
+html.lx:not(#_j) nav.hb-mobile-bar a:not(.hb-mobile-bar__line){background:rgba(255,255,255,.78)!important;border:1px solid rgba(var(--lx-champ-rgb),.9)!important;color:var(--lx-deep)!important;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html.lx:not(#_j) #page-top#page-top a{background:rgba(var(--lx-deep-rgb),.72)!important;color:#FFFFFF!important;border:1px solid rgba(var(--lx-champ-rgb),.6)!important;border-radius:0!important;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-family:var(--lx-en)!important;letter-spacing:.1em}
+
+/* ===== 6. フッター ===== */
+html.lx:not(#_j) :is(footer,#footer){background:var(--lx-foot)!important;color:#F3ECE2!important;border-top:1px solid rgba(var(--lx-champ-rgb),.55)!important}
+html.lx #footer{--hp-deep:var(--lx-deep)!important;--hp-ink:var(--lx-brown)!important;--hp-line:var(--lx-line)!important;--hp-soft:var(--lx-ivory)!important;--hp-main:var(--lx-gold)!important}
+html.lx:not(#_j) :is(footer,#footer) :is(a,p,small,li,span,dt,dd){color:#F3ECE2!important}
+html.lx:not(#_j) :is(footer,#footer) a:hover{color:var(--lx-champ)!important}
+html.lx:not(#_j) body[id] #footer{box-shadow:inset 0 3px 0 var(--jt-main)}
+
+/* ===== 7. トップのページ ===== */
+/* 最初の画面：パネルはパターンの地（1・2 は深い茶のグラデーション、3・4 は明るいクリーム／ラテ）。写真との境はやわらかくぼかす */
+html.lx:not(#_j) body:not([id]) #home-firstview #mainimage{background:var(--lx-fv-bg)!important}
+html.lx:not(#_j) body:not([id]) #home-firstview #mainimage .hero-photo{background:transparent!important}
+html.lx body:not([id]) #mainimage .hero-photo::after{content:"";position:absolute;inset:0 auto 0 0;width:22%;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,var(--lx-fv-edge) 0%,color-mix(in srgb,var(--lx-fv-edge) 55%,transparent) 40%,transparent 100%)}
+html.lx:not(#_j) body:not([id]) #mainimage :is(#clinic-title,.hero-heading .location,.hero-heading .hours,.department-heading h2){color:var(--lx-fv-ink)!important}
+html.lx:not(#_j) body:not([id]) #mainimage :is(.hero-heading .corporation,.department-heading span){color:var(--lx-fv-sub)!important}
+html.lx:not(#_j) body:not([id]) #mainimage .hero-heading .location span{color:var(--lx-fv-hl)!important;font-family:var(--lx-serif)!important}
+html.lx body:not([id]) #mainimage .hero-heading #clinic-title{font-family:var(--lx-serif)!important;letter-spacing:.12em}
+html.lx body:not([id]) #mainimage .hero-heading .hours{border-top:1px solid rgba(var(--lx-champ-rgb),.5);padding-top:10px;display:inline-block}
+html.lx4 body:not([id]) #mainimage .hero-heading .hours{border-top-color:var(--lx-fv-card-line)}
+/* 最初の画面の各科の札：ガラスのカード＋左に科の色の細い線 */
+html.lx:not(#_j):not(#_k) body:not([id]) #home-firstview .department{background:var(--lx-fv-card)!important;border:1px solid var(--lx-fv-card-line)!important;border-radius:2px!important;
+  box-shadow:inset 3px 0 0 var(--dept-line,var(--lx-gold)),0 10px 24px rgba(var(--lx-deep-rgb),.12)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html.lx:not(#_j):not(#_k) body:not([id]) #home-firstview .department :is(a,p,span:not(.department-name),small){color:var(--lx-fv-card-ink)!important}
+html.lx:not(#_j):not(#_k) body:not([id]) #home-firstview .department .department-name{background:transparent!important;border:0!important;font-family:var(--lx-serif)!important;letter-spacing:.08em;color:var(--dept-name,var(--lx-fv-card-ink))!important}
+html.lx body:not([id]) #home-firstview .department.gastro{--dept-line:var(--jgastro-main);--dept-text:var(--jgastro-text)}
+html.lx body:not([id]) #home-firstview .department.general{--dept-line:var(--jgeneral-main);--dept-text:var(--jgeneral-text)}
+html.lx body:not([id]) #home-firstview .department.ent{--dept-line:var(--jent-main);--dept-text:var(--jent-text)}
+html.lx body:not([id]) #home-firstview .department.fever{--dept-line:var(--jfever-main);--dept-text:var(--jfever-text)}
+/* 明るい最初の画面（4）では科の名前は読める濃さ（text） */
+html.lx4:not(#_j) body:not([id]) #home-firstview .department.department{--dept-name:var(--dept-text)}
+/* 暗い最初の画面（1〜3）では科の名前は明るく（科の色を白に寄せた色） */
+:is(html.lx1,html.lx2,html.lx3):not(#_j) body:not([id]) #home-firstview .department.department{--dept-name:color-mix(in srgb,var(--dept-line) 24%,#fff)}
+html.lx3:not(#_j) body:not([id]) #home-firstview .department.department{--dept-name:color-mix(in srgb,var(--dept-line) 8%,#fff)}
+html.lx:not(#_j):not(#_k) body:not([id]) #home-firstview .department .arrow{color:var(--lx-fv-hl)!important}
+html.lx:not(#_j) body:not([id]) #mainimage section.service-group{background:var(--lx-fv-card)!important;border:1px solid var(--lx-fv-card-line)!important;border-radius:2px!important;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html.lx:not(#_j) body:not([id]) #mainimage section.service-group :is(a,span,p,h2,h3){color:var(--lx-fv-card-ink)!important;border-color:var(--lx-fv-card-line)!important}
+html.lx:not(#_j) body:not([id]) #mainimage .mv-dots{background:rgba(var(--lx-deep-rgb),.4)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* 専門外来の帯・お知らせ */
+html.lx:not(#_j) body:not([id]) #specialty-section{background:linear-gradient(180deg,var(--lx-ivory),var(--lx-sand))!important}
+html.lx:not(#_j) body:not([id]) #specialty-title{color:var(--lx-gold)!important;font-family:var(--lx-serif)!important}
+html.lx:not(#_j) body:not([id]) #specialty-section a{border-radius:2px!important;border-color:var(--lx-line)!important;background:rgba(255,255,255,.75)!important}
+html.lx:not(#_j) body:not([id]) section.info .inner.set{border:1px solid var(--lx-line)!important;border-radius:2px!important;box-shadow:0 14px 34px rgba(var(--lx-deep-rgb),.07)!important}
+html.lx:not(#_j) body:not([id]) section.info .inner.set>dl{background:var(--lx-band)!important;border-radius:2px 0 0 2px!important}
+html.lx:not(#_j) body:not([id]) section.info .inner.set>dl :is(dt,dd,a,p,span){color:var(--lx-on-band)!important}
+html.lx:not(#_j) body:not([id]) section.info .inner.set>dl dt{font-family:var(--lx-serif)!important;letter-spacing:.12em}
+/* 選ばれる3つの理由：背景の模様をやめて、アイボリーから砂色へのグラデーション。番号は金の四角、カードは細い枠 */
+html.lx:not(#_j) body:not([id]) section.Service{background:linear-gradient(180deg,var(--lx-ivory) 0%,var(--lx-sand) 100%)!important}
+html.lx:not(#_j) body:not([id]) .box--service{border:1px solid var(--lx-line)!important;border-radius:2px!important;box-shadow:0 18px 40px rgba(var(--lx-deep-rgb),.08)!important;overflow:hidden}
+html.lx:not(#_j) body:not([id]) .box--service>p.icon{background:linear-gradient(135deg,var(--jt-main),color-mix(in srgb,var(--jt-main) 70%,#000))!important;border-radius:0!important;
+  font-family:var(--lx-en)!important;font-style:italic;font-size:22px!important;letter-spacing:.06em;box-shadow:inset 0 0 0 1px rgba(var(--lx-champ-rgb),.55)}
+html.lx:not(#_j) body:not([id]) .box--service>h3{color:var(--jt-text)!important}
+html.lx:not(#_j) body:not([id]) .box--service>p.top-service-link>a{border-color:var(--lx-gold)!important;color:var(--lx-gold)!important;background:transparent!important}
+html.lx:not(#_j) body:not([id]) .box--service>p.top-service-link>a:hover{background:var(--lx-gold)!important;color:#FFFFFF!important}
+/* 症状別ガイド：紺のぼかしを茶のぼかしに。カードの上に科の色の線 */
+html.lx:not(#_j) body:not([id]) section#condition-guide{background:var(--lx-ivory)!important}
+html.lx:not(#_j) body:not([id]) #condition-guide .value-hero :is(.title,.value-intro){background:rgba(var(--lx-deep-rgb),.82)!important;border-left:2px solid rgba(var(--lx-champ-rgb),.8);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html.lx:not(#_j) body:not([id]) #condition-guide .value-hero .title>p{color:var(--lx-champ)!important}
+html.lx:not(#_j) body:not([id]) #condition-guide .value-hero .title>h2{color:#FFFFFF!important}
+html.lx:not(#_j) body:not([id]) .box--value{background:#FFFFFF!important;border:1px solid var(--lx-line)!important;border-top:3px solid var(--lx-gold)!important;border-radius:2px!important}
+html.lx:not(#_j):not(#_k) body:not([id]) .box--value:has(a[href^="../general/"]){border-top-color:var(--jgeneral-main)!important;--vt:var(--jgeneral-text)}
+html.lx:not(#_j):not(#_k) body:not([id]) .box--value:has(a[href^="../ent/"]){border-top-color:var(--jent-main)!important;--vt:var(--jent-text)}
+html.lx:not(#_j):not(#_k) body:not([id]) .box--value:has(a[href^="../gastro/"]){border-top-color:var(--jgastro-main)!important;--vt:var(--jgastro-text)}
+html.lx:not(#_j):not(#_k) body:not([id]) .box--value:has(a[href^="../derm/"]){border-top-color:var(--jderm-main)!important;--vt:var(--jderm-text)}
+html.lx:not(#_j):not(#_k) body:not([id]) .box--value:has(a[href^="../checkups/"]){border-top-color:var(--jcheckups-main)!important;--vt:var(--jcheckups-text)}
+html.lx:not(#_j):not(#_k) body:not([id]) .box--value:has(a[href^="../fever/"]){border-top-color:var(--jfever-main)!important;--vt:var(--jfever-text)}
+html.lx:not(#_j):not(#_k) body:not([id]) .box--value:has(a[href^="../mental/"]){border-top-color:var(--jmental-main)!important;--vt:var(--jmental-text)}
+html.lx:not(#_j) body:not([id]) .box--value :is(h3,dl>dt){color:var(--vt,var(--jt-text))!important}
+html.lx:not(#_j) body:not([id]) .box--value>p.btn>a{background:transparent!important;border:1px solid var(--vt,var(--lx-gold))!important;color:var(--vt,var(--lx-gold))!important}
+html.lx:not(#_j) body:not([id]) .box--value>p.btn>a:hover{background:var(--vt,var(--lx-gold))!important;color:#FFFFFF!important}
+/* 受診先に迷ったら */
+html.lx:not(#_j) body:not([id]) .top-guide-cta__inner{background:#FFFFFF!important;border:1px solid var(--lx-line)!important;border-radius:2px!important;
+  box-shadow:0 0 0 6px rgba(255,255,255,.7),0 0 0 7px var(--lx-line),0 20px 44px rgba(var(--lx-deep-rgb),.08)!important}
+html.lx:not(#_j) body:not([id]) #top-guide-cta-title{color:var(--lx-deep)!important}
+html.lx:not(#_j):not(#_k) body:not([id]) .top-guide-cta__button--web{background:linear-gradient(135deg,var(--lx-accent),var(--lx-accent2))!important;border-color:transparent!important;color:var(--lx-on-accent)!important}
+html.lx:not(#_j):not(#_k) body:not([id]) .top-guide-cta__button--web *{color:var(--lx-on-accent)!important}
+html.lx:not(#_j) body:not([id]) .top-guide-cta__related>a{border-color:var(--lx-line)!important;color:var(--lx-gold)!important}
+/* 受診の流れ：模様をやめて砂色。番号は茶の四角に英字 */
+html.lx:not(#_j) body:not([id]) section.Step{background:linear-gradient(180deg,var(--lx-sand) 0%,var(--lx-ivory) 100%)!important}
+html.lx:not(#_j) body:not([id]) section.Step dl[class^="flow"]{border:1px solid var(--lx-line)!important;border-radius:2px!important;box-shadow:0 10px 26px rgba(var(--lx-deep-rgb),.06)!important}
+html.lx:not(#_j) body:not([id]) section.Step dl[class^="flow"]>dt{background:linear-gradient(135deg,var(--jt-main),color-mix(in srgb,var(--jt-main) 72%,#000))!important;border-radius:0!important;font-family:var(--lx-en)!important;letter-spacing:.08em}
+/* よくあるご質問 */
+html.lx:not(#_j) body:not([id]) section.top-faq{background:var(--lx-sand)!important}
+html.lx:not(#_j) body:not([id]) #top-faq-title{color:var(--lx-deep)!important}
+html.lx:not(#_j) body:not([id]) details.top-faq__item{border:1px solid var(--lx-line)!important;border-radius:2px!important}
+html.lx:not(#_j) body:not([id]) details.top-faq__item[open]{border-color:var(--lx-gold)!important}
+/* 法人紹介：濃い茶の区画（参考サイトの暗い区画）に、白いカード */
+html.lx:not(#_j) body:not([id]) section.Company{background:var(--lx-band)!important;position:relative}
+html.lx:not(#_j) body:not([id]) section.Company .title>h2{color:var(--lx-on-band)!important}
+html.lx:not(#_j) body:not([id]) section.Company .title>p{color:var(--lx-on-band-sub)!important}
+html.lx:not(#_j) body:not([id]) .box--company{border-radius:2px!important;border:1px solid rgba(var(--lx-champ-rgb),.5)!important;box-shadow:0 20px 44px rgba(0,0,0,.22)!important}
+html.lx:not(#_j) body:not([id]) .box--company>h3{color:var(--jt-text)!important}
+html.lx:not(#_j) body:not([id]) .box--company>p.btn>a,html.lx:not(#_j) body:not([id]) .facility-card>p.btn>a{background:var(--jt-main)!important;color:#FFFFFF!important}
+/* 採用 */
+html.lx:not(#_j) body:not([id]) aside.top-recruit{background:var(--lx-ivory)!important}
+html.lx:not(#_j) body:not([id]) .top-recruit__inner{border:1px solid var(--lx-line)!important;border-radius:2px!important;box-shadow:0 14px 32px rgba(var(--lx-deep-rgb),.07)!important}
+html.lx:not(#_j) body:not([id]) #top-recruit-title{color:var(--lx-deep)!important}
+/* お問い合わせ：濃い区画＋すりガラスのカード（透け） */
+html.lx:not(#_j) body:not([id]) section.contact{background:var(--lx-band)!important;position:relative;overflow:hidden}
+html.lx body:not([id]) section.contact::before{content:"";position:absolute;inset:-20% -10% auto auto;width:60%;height:140%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(var(--lx-champ-rgb),.22),rgba(var(--lx-champ-rgb),0));z-index:0}
+html.lx body:not([id]) section.contact>.inner{position:relative;z-index:1}
+html.lx:not(#_j) body:not([id]) section.contact .title :is(h2,p){color:var(--lx-on-band)!important}
+html.lx:not(#_j) body:not([id]) section.contact .title>p{color:var(--lx-on-band-sub)!important}
+html.lx:not(#_j) body:not([id]) section.contact dl.box{background:rgba(255,255,255,.09)!important;border:1px solid rgba(var(--lx-champ-rgb),.42)!important;border-radius:2px!important;
+  -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);box-shadow:0 18px 40px rgba(0,0,0,.18)!important}
+html.lx:not(#_j) body:not([id]) section.contact dl.box :is(dt,dt *,dd:not(.btn),dd:not(.btn) *,p){color:#FFFFFF!important}
+html.lx:not(#_j) body:not([id]) section.contact dl.box dd.tel>a{color:var(--lx-on-band-sub)!important;font-family:var(--lx-en)!important;letter-spacing:.06em}
+html.lx:not(#_j):not(#_k) body:not([id]) section.contact dl.box dd.btn>a[href*="wakumy"]{background:linear-gradient(135deg,var(--lx-accent),var(--lx-accent2))!important;border:1px solid rgba(var(--lx-champ-rgb),.5)!important;color:var(--lx-on-accent)!important}
+html.lx:not(#_j):not(#_k) body:not([id]) section.contact dl.box dd.btn>a[href*="wakumy"] *{color:var(--lx-on-accent)!important}
+html.lx:not(#_j):not(#_k) body:not([id]) section.contact dl.box dd.btn>a[href*="lin.ee"]{background:rgba(8,110,52,.92)!important;border:1px solid rgba(255,255,255,.25)!important;color:#FFFFFF!important}
+/* 丸いアイコン（ピンクの丸に白い絵の画像）は、色味をおさえて金茶の丸に */
+html.lx:not(#_j) body:not([id]) section.contact dl.box dt img{filter:grayscale(1) sepia(.9) saturate(1.3) brightness(.92)}
+/* アクセス・グループ院・各種サービス */
+html.lx:not(#_j) body:not([id]) section.access{background:var(--lx-ivory)!important}
+html.lx:not(#_j) body:not([id]) section.access .text dl>dt{color:var(--lx-gold)!important;font-family:var(--lx-serif)!important}
+html.lx:not(#_j) body:not([id]) section.group .accordion>label.Label{border-color:var(--lx-line)!important;border-radius:2px!important;color:var(--lx-deep)!important;font-family:var(--lx-serif)!important}
+html.lx:not(#_j) body:not([id]) .facility-card{border-radius:2px!important}
+html.lx:not(#_j) body:not([id]) .facility-card>h3{color:var(--lx-deep)!important}
+html.lx:not(#_j) body:not([id]) .facility-card__phone>a{color:var(--lx-gold)!important}
+html.lx:not(#_j) body:not([id]) section.f-Service{background:var(--lx-sand)!important}
+
+/* ===== 8. 各科のページ ===== */
+/* 最初の画面：科の色の帯を、科の濃い色 → 科の色のグラデーションに（写真の上で透けて消えるのは同じ）。上に細い金の光 */
+html.lx:not(#_j) body[id] #front-top::before{background:
+  linear-gradient(90deg,transparent 0%,transparent 44%,rgba(var(--lx-champ-rgb),.0) 44%,rgba(var(--lx-champ-rgb),.55) 45.2%,rgba(var(--lx-champ-rgb),0) 46.4%,transparent 100%),
+  linear-gradient(100deg,color-mix(in srgb,var(--jt-fill) 86%,#1A120D) 0%,var(--jt-fill) 26%,color-mix(in srgb,var(--jt-fill) 45%,var(--jt-main)) 38%,var(--jt-main) 44%,color-mix(in srgb,var(--jt-main) 88%,transparent) 46%,transparent 56%)!important}
+html.lx:not(#_j) body[id] #front-top{background-color:var(--jt-fill)!important}
+html.lx:not(#_j) body[id] #front-top .div-cta :is(h1,h2,p,span,li,strong,small,dt,dd):not(a *):not([class*="badge"]){color:#FFFFFF!important}
+/* 各科の区画の見出し */
+html.lx:not(#_j) body[id] main .title>h2{color:var(--jt-text)!important}
+html.lx:not(#_j) body[id] main .title>p{color:var(--lx-gold)!important}
+/* 科の色の帯の区画（選ばれる理由・医師・医院のご案内など）は、科の濃い色 → 科の色のグラデーション */
+html.lx:not(#_j) body[id] :is(#front-reason,#front-doctor,#front-clinic){background-image:linear-gradient(135deg,color-mix(in srgb,var(--jt-fill) 85%,#1A120D) 0%,var(--jt-main) 100%)}
+/* 小さな直し（読みやすさ）：症状の札の見出しは科のいちばん濃い色／耳鼻の医師紹介の小さな文字は白／最初の画面の電話の札は少し濃く／
+   心療内科の医院のご案内（紺の箱）の中の強調・リンクは淡い金（テーマが赤 #CA203C を直接書いている） */
+html.lx:not(#_j):not(#_k) body[id] #main-content .dl-probrems dt{color:var(--jt-dark)!important}
+html.lx:not(#_j) body[id] .area-guide-index__meta{color:var(--lx-sub)!important}
+html.lx:not(#_j) body#ent :is(.ent-doctor-standard__visual figcaption,.ent-doctor-standard__signature span){color:#FFFFFF!important}
+html.lx:not(#_j) body[id] #front-top .gv-tel-pill{background-color:rgba(0,0,0,.22)!important}
+html.lx:not(#_j) body#mental #front-clinic .div-section-container :is(.p-text>strong,.a-inline){color:var(--lx-champ)!important}
+html.lx:not(#_j) body#mental .mental-guide-button.is-secondary{background-color:rgba(0,0,0,.18)!important}
+html.lx:not(#_j):not(#_k) body[id] :is(.hiyoshi-resource-links__title,.p-solution-catchline .gastro-solution-line){color:var(--jt-dark)!important}
+/* 写真を背景にした区画（診療内容など）の暗いベール（テーマは #282828 の 20%）を、茶の 38% に。白い見出しを読みやすく、写真も茶の色味に */
+html.lx:not(#_j):not(#_k) body[id] .div-section-bg::after{display:block!important;content:""!important;position:absolute!important;inset:0!important;z-index:1!important;background:rgb(var(--lx-deep-rgb))!important;mix-blend-mode:normal!important;opacity:.38!important;pointer-events:none}
+/* 選ばれる理由の帯の下地（テーマ固有の深緑 #31573C）も科の濃い色に */
+html.lx:not(#_j) body[id] .dept-compact-reasons__background{background-color:color-mix(in srgb,var(--jt-fill) 80%,#1A120D)!important;background-image:linear-gradient(135deg,color-mix(in srgb,var(--jt-fill) 70%,#1A120D) 0%,var(--jt-fill) 100%)!important}
+/* 診療案内のカード・よくあるご質問：角を四角く、細い枠 */
+html.lx:not(#_j) body[id] :is(.department-visit-info__panel,details.details-faq,details.details-flow,.div-probrems-section,.dept-compact-reasons__card){border-radius:2px!important}
+html.lx:not(#_j) body[id] .department-visit-info__panel{border:1px solid color-mix(in srgb,var(--jt-main) 30%,var(--lx-line))!important;box-shadow:0 18px 40px rgba(var(--lx-deep-rgb),.08)!important;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* 本文の下の「ご予約・お問い合わせ」：WEB予約はパターンの差し色 */
+html.lx:not(#_j):not(#_k) body[id] #main-content .section-cta .a-button-cta-web:not(.hero-booking-action){background:linear-gradient(135deg,var(--lx-accent),var(--lx-accent2))!important;border-color:transparent!important;color:var(--lx-on-accent)!important}
+html.lx:not(#_j):not(#_k) body[id] #main-content .section-cta .a-button-cta-web:not(.hero-booking-action) *{color:var(--lx-on-accent)!important}
+
+/* ===== 見本用の小窓（サイトの部品ではない） ===== */
+#lxpanel{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:2147483000;
+  width:min(292px,calc(100vw - 20px));background:rgba(32,24,18,.86);color:#F4EEE4;border:1px solid rgba(207,183,138,.45);border-radius:2px;
+  box-shadow:0 14px 36px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  font:13px/1.55 system-ui,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;padding:12px 12px 10px;letter-spacing:0}
+#lxpanel *{box-sizing:border-box;font:inherit;letter-spacing:0}
+#lxpanel .lp-h{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+#lxpanel .lp-t{font-weight:700;font-size:13.5px}
+#lxpanel .lp-t span{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;color:#D9C29A;margin-left:4px;font-size:15px}
+#lxpanel .lp-t small{display:block;font-weight:400;font-size:11.5px;color:#C9BFB2}
+#lxpanel .lp-x{background:none;border:0;color:#C9BFB2;cursor:pointer;font-size:18px;line-height:1;padding:0 2px}
+#lxpanel .lp-pats{display:grid;gap:4px;margin:9px 0 8px}
+#lxpanel .lp-pats button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid transparent;border-radius:2px;background:rgba(255,255,255,.05);
+  color:#E9E1D5;padding:6px 8px;cursor:pointer;font-size:12.5px}
+#lxpanel .lp-pats button b{font-weight:700;color:#D9C29A;width:12px}
+#lxpanel .lp-pats button[aria-pressed="true"]{background:#F4EEE4;color:#2B1F17;border-color:#D9C29A;font-weight:700}
+#lxpanel .lp-pats button[aria-pressed="true"] b{color:#8A6B2F}
+#lxpanel .lp-sw{width:18px;height:18px;border-radius:1px;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+#lxpanel select{width:100%;padding:5px 6px;border-radius:2px;border:1px solid #5A4D42;background:#2B221B;color:#F4EEE4;font-size:12.5px}
+#lxpanel .lp-f{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:11.5px;color:#C9BFB2}
+#lxpanel a{color:#F4EEE4;text-decoration:underline}
+#lxpanel :is(button,select,a):focus-visible{outline:2px solid #E2CDA2;outline-offset:2px}
+#lxpanel.min{width:auto;padding:7px 12px;cursor:pointer}
+#lxpanel.min .lp-body,#lxpanel.min .lp-x,#lxpanel.min .lp-t small{display:none}
+@media print{#lxpanel{display:none}}
